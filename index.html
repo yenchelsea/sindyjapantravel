@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sindy's Japan Travel English</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap');
+
+        :root {
+            --morandi-green: #82938d;
+            --morandi-rose: #a88e8e;
+            --morandi-sand: #c7b198;
+            --morandi-blue: #596e79;
+            --morandi-bg: #f4f1ea;
+            --morandi-white: #ffffff;
+            --morandi-border: #d9dad7;
+        }
+
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: var(--morandi-bg);
+            color: var(--morandi-blue);
+            transition: background-color 0.5s ease;
+        }
+
+        .print-mode {
+            background-color: white !important;
+        }
+
+        .watermark {
+            position: absolute;
+            top: 0;
+            right: 0;
+            padding: 2rem;
+            opacity: 0.05;
+            pointer-events: none;
+            user-select: none;
+            font-size: 4rem;
+            font-family: serif;
+        }
+
+        @media print {
+            .no-print { display: none !important; }
+            body { background: white !important; padding: 0 !important; }
+            .print-container { width: 100% !important; max-width: none !important; margin: 0 !important; padding: 0 !important; }
+            .print-card { 
+                border: none !important; 
+                box-shadow: none !important; 
+                margin-bottom: 3rem !important; 
+                page-break-inside: avoid;
+                border-bottom: 1px solid #eee !important;
+            }
+            .print-toc { page-break-after: always; }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen p-4 md:p-8">
+
+    <!-- 控制面板 (列印不顯示) -->
+    <div class="max-w-6xl mx-auto flex justify-end mb-6 no-print">
+        <button id="togglePrint" class="flex items-center gap-2 bg-[#82938d] text-white px-5 py-2 rounded-full shadow-lg hover:bg-[#6c7b75] transition-all">
+            <i data-lucide="printer" class="w-4 h-4"></i>
+            <span id="btnText">切換至列印模式</span>
+        </button>
+    </div>
+
+    <!-- 頁首 -->
+    <header id="mainHeader" class="max-w-4xl mx-auto mb-12 text-center">
+        <div class="inline-flex items-center bg-[#82938d]/10 px-4 py-1 rounded-full mb-6 border border-[#82938d]/20 no-print">
+            <i data-lucide="user" class="w-3 h-3 mr-2 text-[#82938d]"></i>
+            <span class="text-[10px] tracking-widest text-[#82938d] font-bold uppercase">Prepared for Sindy</span>
+        </div>
+        <h1 class="text-3xl md:text-4xl font-light tracking-widest text-[#82938d] mb-4">
+            Travel English for Japan
+        </h1>
+        <p class="text-sm md:text-base text-[#a88e8e] tracking-tight">
+            Sindy 的日本旅遊英文：12 週家教專用手冊
+        </p>
+        <div class="h-px w-24 bg-[#c7b198] mx-auto mt-6"></div>
+    </header>
+
+    <main id="mainContent" class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <!-- 側邊選單 (互動模式顯示) -->
+        <nav id="sidebar" class="lg:col-span-4 space-y-2 no-print">
+            <div class="bg-white/50 backdrop-blur-sm rounded-2xl p-6 shadow-sm border border-[#d9dad7]">
+                <h2 class="text-xs uppercase tracking-widest text-[#a88e8e] mb-4 flex items-center">
+                    <i data-lucide="book-open" class="w-4 h-4 mr-2"></i> 課程目錄
+                </h2>
+                <div id="navButtons" class="grid grid-cols-1 gap-2">
+                    <!-- JS 動態生成按鈕 -->
+                </div>
+            </div>
+            <div class="bg-[#a88e8e]/10 rounded-2xl p-6 border border-[#a88e8e]/20">
+                <h3 class="text-xs uppercase tracking-widest text-[#a88e8e] mb-3 flex items-center font-bold">
+                    <i data-lucide="info" class="w-4 h-4 mr-2"></i> Sindy 的學習原則
+                </h3>
+                <ul class="text-xs space-y-2 text-[#7d6b6b]">
+                    <li>• K.I.S.S. (Keep it short and simple)</li>
+                    <li>• 關鍵字重於正確文法</li>
+                    <li>• 善用手機圖片輔助溝通</li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- 內容區域 -->
+        <section id="contentArea" class="lg:col-span-8">
+            <div id="displayContainer" class="flex flex-col gap-12">
+                <!-- JS 動態生成內容 -->
+            </div>
+        </section>
+    </main>
+
+    <!-- 頁尾 (列印不顯示) -->
+    <footer id="mainFooter" class="max-w-6xl mx-auto mt-8 flex flex-col items-center gap-4 no-print">
+        <div class="bg-[#596e79] text-[#f4f1ea] px-6 py-3 rounded-full text-xs tracking-widest flex items-center shadow-lg">
+            <i data-lucide="languages" class="w-4 h-4 mr-2"></i> 聽懂日式英文技巧：Coffee = Ko-hi | Hotel = Ho-te-ru
+        </div>
+        <p class="text-[10px] uppercase tracking-widest text-[#d9dad7] mt-4">
+            Sindy's Japan Travel English • Private Session
+        </p>
+    </footer>
+
+    <script>
+        const curriculum = [
+            { id: 1, title: "第 1 週：機場大作戰", category: "抵達", icon: "plane", content: "重點：順利通過入境與拿取行李。", vocab: ["Sightseeing (觀光)", "Baggage claim (行李提領處)", "Currency exchange (換匯)"], phrases: ["I am here for sightseeing.", "I will stay for 5 days.", "Where is the baggage claim?"], tip: "在日本入境時，回答越簡短越好，直接說關鍵字即可。" },
+            { id: 2, title: "第 2 週：交通 I：IC 卡與巴士", category: "交通", icon: "map-pin", content: "重點：搞定 Suica/Pasmo 與機場巴士。", vocab: ["Charge (儲值)", "Refund (退款)", "Airport Bus (機場巴士)"], phrases: ["I'd like to charge 5,000 yen, please.", "Where can I buy an Airport Bus ticket?"], tip: "儲值時只要對著櫃檯說 'Charge, please' 並遞上卡片與錢即可，這是日本最通用的說法。" },
+            { id: 3, title: "第 3 週：交通 II：新幹線與 JR", category: "交通", icon: "map-pin", content: "重點：劃位與看懂月台指示。", vocab: ["Reserved seat (指定席)", "Non-reserved (自由席)", "Platform (月台)"], phrases: ["Two reserved seats to Osaka, please.", "Which track does the Shinkansen leave from?"], tip: "JR 員工通常英文不錯，直接出示 Pass 並說出目的地即可。" },
+            { id: 4, title: "第 4 週：飯店入住", category: "住宿", icon: "book-open", content: "重點：順利入住與行李處理。", vocab: ["Reservation (預訂)", "Luggage storage (行李寄放)", "Amenities (備品)"], phrases: ["I have a reservation under [Name].", "Can I leave my bags here until 3 PM?"], tip: "詢問 WiFi 密碼或早餐時間是這週的練習重點。" },
+            { id: 5, title: "第 5 週：餐廳 I：候位與入座", category: "飲食", icon: "coffee", content: "重點：處理排隊與確認菜單。", vocab: ["Table for two (兩人位)", "English menu (英文菜單)", "Recommendation (推薦)"], phrases: ["Do you have a table for two?", "Can we have an English menu?"], tip: "日本許多熱門店需要登記名字，練習拼讀自己的英文姓氏。" },
+            { id: 6, title: "第 6 週：餐廳 II：點餐與客製化", category: "飲食", icon: "coffee", content: "重點：精確點餐與避開不吃的食物。", vocab: ["Allergic to (對...過敏)", "No wasabi (不加芥末)", "No ice (去冰)"], phrases: ["I'll have this one, please.", "No wasabi, please.", "Is this pork or beef?"], tip: "指著圖片說 'This one' 是在日本最有效的點餐法。" },
+            { id: 7, title: "第 7 週：聽懂「日式英文」", category: "語言", icon: "languages", content: "重點：破解日本人的發音邏輯 (Katakana English)。", vocab: ["Coffee (Ko-hi)", "Beer (Bi-ru)", "Toilet (To-i-re)"], phrases: ["Where is the To-i-re?", "One Bi-ru, please."], tip: "模仿日本人的發音不是嘲笑，而是為了讓溝通更順暢。" },
+            { id: 8, title: "第 8 週：月中總複習", category: "複習", icon: "check-circle-2", content: "重點：串連前兩個月的內容。", vocab: ["全面回顧", "情境串連", "信心建立"], phrases: ["從機場到飯店的完整模擬演練。"], tip: "本週不學新東西，專注於把前面學過的說順。" },
+            { id: 9, title: "第 9 週：購物 I：藥妝與電器", category: "購物", icon: "shopping-bag", content: "重點：尋找商品與詢問庫存。", vocab: ["In stock (現貨)", "Out of stock (缺貨)", "Expire date (效期)"], phrases: ["Do you have this in stock?", "Where can I find sunscreen?"], tip: "直接在手機顯示產品圖片並問 'Do you have this?' 最快。" },
+            { id: 10, title: "第 10 週：購物 II：退稅與結帳", category: "購物", icon: "shopping-bag", content: "重點：處理退稅與包裝要求。", vocab: ["Tax-free (退稅)", "Passport (護照)", "Gift-wrap (包裝)"], phrases: ["Is this tax-free?", "Can you wrap these separately?"], tip: "準備好護照，並學習看懂退稅櫃檯的標示。" },
+            { id: 11, title: "第 11 週：疑難雜症與求助", category: "應急", icon: "alert-circle", content: "重點：處理房間問題與身體不適。", vocab: ["Broken (壞了)", "Painkiller (止痛藥)", "Lost (弄丟)"], phrases: ["The AC in my room is broken.", "I have a headache. Do you have painkillers?"], tip: "發生問題時，第一時間找飯店 Front Desk 是最保險的。" },
+            { id: 12, title: "第 12 週：最終驗收", category: "複習", icon: "check-circle-2", content: "重點：自主旅遊模擬（全英文）。", vocab: ["綜合應用", "流暢度測試", "旅遊計畫演練"], phrases: ["Final presentation: My trip to Tokyo."], tip: "恭喜！你已經準備好迎接下一次的日本之旅了。" }
+        ];
+
+        let activeWeek = 1;
+        let isPrintMode = false;
+
+        const navContainer = document.getElementById('navButtons');
+        const displayContainer = document.getElementById('displayContainer');
+        const toggleBtn = document.getElementById('togglePrint');
+        const btnText = document.getElementById('btnText');
+        const sidebar = document.getElementById('sidebar');
+        const mainContent = document.getElementById('mainContent');
+
+        function renderNav() {
+            navContainer.innerHTML = '';
+            curriculum.forEach(item => {
+                const btn = document.createElement('button');
+                btn.className = `flex items-center w-full p-3 rounded-xl transition-all text-left ${activeWeek === item.id ? 'bg-[#82938d] text-white shadow-md' : 'hover:bg-[#e9e5d9] text-[#596e79]'}`;
+                btn.innerHTML = `
+                    <span class="text-xs font-mono mr-3 opacity-60">W${item.id.toString().padStart(2, '0')}</span>
+                    <span class="text-sm truncate">${item.title}</span>
+                `;
+                btn.onclick = () => {
+                    activeWeek = item.id;
+                    renderContent();
+                    renderNav();
+                };
+                navContainer.appendChild(btn);
+            });
+        }
+
+        function createCardHTML(week) {
+            return `
+                <div class="bg-white rounded-3xl p-8 md:p-12 shadow-sm border border-[#d9dad7] relative overflow-hidden print-card fade-in">
+                    <div class="watermark">Sindy</div>
+                    <div class="flex items-center justify-between mb-8">
+                        <span class="bg-[#c7b198]/20 text-[#a88e8e] px-4 py-1 rounded-full text-xs font-bold uppercase tracking-widest">
+                            ${week.category}
+                        </span>
+                        <div class="text-[#d9dad7] no-print">
+                            <i data-lucide="${week.icon}"></i>
+                        </div>
+                    </div>
+                    <h2 class="text-2xl md:text-3xl font-light text-[#596e79] mb-4">W${week.id}. ${week.title}</h2>
+                    <p class="text-[#82938d] mb-10 text-lg italic border-l-4 border-[#82938d]/20 pl-4">${week.content}</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                        <div>
+                            <h4 class="text-xs uppercase tracking-[0.2em] text-[#a88e8e] mb-4 font-bold border-b border-[#f4f1ea] pb-2">Core Vocabulary</h4>
+                            <ul class="space-y-3">
+                                ${week.vocab.map(v => `
+                                    <li class="flex items-start text-[#596e79]">
+                                        <div class="w-1.5 h-1.5 rounded-full bg-[#c7b198] mt-2 mr-3 shrink-0"></div>
+                                        <span class="text-sm md:text-base">${v}</span>
+                                    </li>
+                                `).join('')}
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="text-xs uppercase tracking-[0.2em] text-[#a88e8e] mb-4 font-bold border-b border-[#f4f1ea] pb-2">Useful Phrases</h4>
+                            <ul class="space-y-4">
+                                ${week.phrases.map(p => `
+                                    <li class="bg-[#f4f1ea]/50 p-4 rounded-2xl text-sm md:text-base italic text-[#596e79] border-l-2 border-[#c7b198]">"${p}"</li>
+                                `).join('')}
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="mt-12 bg-[#82938d]/5 rounded-2xl p-6 border-t-4 border-[#82938d]">
+                        <h4 class="text-sm font-bold text-[#82938d] mb-2">Tutor's Note for Sindy</h4>
+                        <p class="text-sm text-[#596e79] leading-relaxed italic">${week.tip}</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderContent() {
+            displayContainer.innerHTML = '';
+            
+            if (isPrintMode) {
+                // 列印模式：目錄 + 全部週數
+                let tocHTML = `
+                    <div class="bg-white rounded-3xl p-12 shadow-sm border border-[#d9dad7] mb-12 print-toc">
+                        <div class="flex items-center mb-10 text-[#a88e8e]">
+                           <i data-lucide="list" class="w-6 h-6 mr-3"></i>
+                           <h2 class="text-xl uppercase tracking-[0.3em] font-light">Table of Contents / 課程目錄</h2>
+                        </div>
+                        <div class="grid grid-cols-1 gap-6">
+                            ${curriculum.map(week => `
+                                <div class="flex items-center border-b border-[#f4f1ea] pb-4">
+                                    <span class="text-sm font-mono text-[#c7b198] w-12 shrink-0">W${week.id.toString().padStart(2, '0')}</span>
+                                    <span class="text-[#596e79] font-medium grow">${week.title}</span>
+                                    <span class="text-xs text-[#a88e8e] italic uppercase tracking-widest">${week.category}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                        <div class="mt-12 p-6 bg-[#f4f1ea] rounded-2xl">
+                            <h4 class="text-xs uppercase tracking-widest text-[#82938d] font-bold mb-2 underline decoration-[#c7b198]">Sindy's Learning Roadmap</h4>
+                            <p class="text-xs text-[#596e79]">這是一份專為日本旅遊設計的 12 週英文強化計畫，旨在不學習日語的情況下，幫助您透過精簡、實用的英文單字與句型，應對各種旅行場景。</p>
+                        </div>
+                    </div>
+                `;
+                displayContainer.innerHTML = tocHTML + curriculum.map(week => createCardHTML(week)).join('');
+            } else {
+                // 互動模式：僅顯示當前週數
+                const week = curriculum.find(w => w.id === activeWeek);
+                displayContainer.innerHTML = createCardHTML(week);
+            }
+            lucide.createIcons();
+        }
+
+        toggleBtn.onclick = () => {
+            isPrintMode = !isPrintMode;
+            if (isPrintMode) {
+                document.body.classList.add('print-mode');
+                sidebar.classList.add('hidden');
+                mainContent.classList.replace('grid', 'block');
+                btnText.innerText = "返回互動模式";
+            } else {
+                document.body.classList.remove('print-mode');
+                sidebar.classList.remove('hidden');
+                mainContent.classList.replace('block', 'grid');
+                btnText.innerText = "切換至列印模式";
+            }
+            renderContent();
+        };
+
+        // 初始化
+        renderNav();
+        renderContent();
+    </script>
+</body>
+</html>
